@@ -153,6 +153,7 @@ body{margin:0;background:#0a0e1a}
 
   var rb=root.querySelector('#resumeBtn'),rl=root.querySelector('#resumeLabel');
   rb.addEventListener('click',function(){
+    var a=document.createElement('a'); a.href='resume.pdf'; a.download='Aksh_Phogat_Resume.pdf'; a.click();
     rl.textContent='Downloading...';
     rb.style.boxShadow='0 0 26px #d4537eaa';
     setTimeout(function(){rl.textContent='Downloaded';setTimeout(function(){rl.textContent='Download resume';rb.style.boxShadow='0 0 14px #7f77dd66';},1500);},900);
