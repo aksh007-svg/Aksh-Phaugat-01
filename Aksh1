@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aksh Phogat | Portfolio</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+body{margin:0;background:#0a0e1a}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rotateRing{to{transform:rotate(360deg)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.reveal.show{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+<div id="app" style="font-family:'Segoe UI',sans-serif;background:#0a0e1a;color:#e8eaf6;min-height:100vh;position:relative;overflow:hidden">
+<div id="loader" style="position:absolute;inset:0;background:#0a0e1a;z-index:999;display:flex;align-items:center;justify-content:center;transition:opacity .6s">
+  <div style="width:48px;height:48px;border:3px solid #7f77dd44;border-top:3px solid #7f77dd;border-radius:50%;animation:spin 1s linear infinite"></div>
+</div>
+<div id="progress" style="position:sticky;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,#7f77dd,#d4537e,#378ade);z-index:50"></div>
+<div id="glow" style="position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#7f77dd22,transparent 70%);pointer-events:none;z-index:1;transition:transform .08s linear"></div>
+
+<section style="position:relative;padding:3rem 1.5rem 2rem;text-align:center;background:linear-gradient(135deg,#1a1033,#0a0e1a 60%);z-index:2">
+  <div style="width:120px;height:120px;margin:0 auto 1rem;border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center;animation:rotateRing 4s linear infinite">
+    <div style="position:absolute;inset:0;border-radius:50%;border:3px solid transparent;border-top-color:#7f77dd;border-right-color:#d4537e;box-shadow:0 0 18px #7f77dd88"></div>
+    <div style="width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,#534ab7,#993556);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:500;color:#fff">AP</div>
+  </div>
+  <h1 style="font-size:28px;font-weight:500;margin:0 0 4px;background:linear-gradient(90deg,#AFA9EC,#ED93B1,#85B7EB);-webkit-background-clip:text;background-clip:text;color:transparent">Aksh Phogat</h1>
+  <p style="font-size:15px;color:#c9c9e8;min-height:20px"><span id="typed"></span><span style="opacity:.6">|</span></p>
+  <button id="resumeBtn" style="margin-top:14px;padding:10px 22px;border-radius:24px;border:0.5px solid #7f77dd;background:linear-gradient(90deg,#3c3489,#72243e);color:#EEEDFE;font-size:13px;cursor:pointer;box-shadow:0 0 14px #7f77dd66">
+    <i class="ti ti-download" style="margin-right:6px"></i><span id="resumeLabel">Download resume</span>
+  </button>
+  <div style="margin-top:1.5rem;overflow:hidden;white-space:nowrap;border-top:0.5px solid #ffffff22;border-bottom:0.5px solid #ffffff22;padding:8px 0">
+    <div style="display:inline-block;animation:marquee 14s linear infinite;font-size:13px;color:#AFA9EC">
+      Python &nbsp;•&nbsp; C++ &nbsp;•&nbsp; AI &nbsp;•&nbsp; Data Science &nbsp;•&nbsp; Python &nbsp;•&nbsp; C++ &nbsp;•&nbsp; AI &nbsp;•&nbsp; Data Science &nbsp;•&nbsp; Python &nbsp;•&nbsp; C++ &nbsp;•&nbsp; AI &nbsp;•&nbsp; Data Science
+    </div>
+  </div>
+</section>
+
+<section class="reveal" style="padding:2rem 1.5rem;position:relative;z-index:2;max-width:800px;margin:auto">
+  <h2 style="font-size:18px;font-weight:500">About</h2>
+  <p style="font-size:14px;line-height:1.7;color:#c9c9e8">Aksh is a B.Tech AI &amp; Data Science student, persistent government exam aspirant, and builder of practical ML and software projects.</p>
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:1rem">
+    <div style="background:#ffffff0d;border:0.5px solid #ffffff22;border-radius:12px;padding:1rem;text-align:center"><div id="cnt1" style="font-size:24px;color:#ED93B1">0</div><div style="font-size:12px;color:#aaa">Govt exams attempted</div></div>
+    <div style="background:#ffffff0d;border:0.5px solid #ffffff22;border-radius:12px;padding:1rem;text-align:center"><div id="cnt2" style="font-size:24px;color:#85B7EB">0</div><div style="font-size:12px;color:#aaa">Projects built</div></div>
+  </div>
+</section>
+
+<section class="reveal" style="padding:1rem 1.5rem 2rem;position:relative;z-index:2;max-width:800px;margin:auto">
+  <h2 style="font-size:18px;font-weight:500">Skills</h2>
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+    <i class="ti ti-brand-python" style="font-size:20px;color:#AFA9EC;animation:spin 6s linear infinite;display:inline-block"></i>
+    <div style="flex:1"><div style="display:flex;justify-content:space-between;font-size:12px"><span>Python</span><span>80%</span></div>
+    <div style="height:6px;background:#ffffff1a;border-radius:4px"><div style="width:80%;height:100%;background:linear-gradient(90deg,#7f77dd,#d4537e);border-radius:4px"></div></div></div>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px">
+    <i class="ti ti-binary" style="font-size:20px;color:#85B7EB;animation:spin 6s linear infinite reverse;display:inline-block"></i>
+    <div style="flex:1"><div style="display:flex;justify-content:space-between;font-size:12px"><span>C++</span><span>50%</span></div>
+    <div style="height:6px;background:#ffffff1a;border-radius:4px"><div style="width:50%;height:100%;background:linear-gradient(90deg,#378ade,#5dcaa5);border-radius:4px"></div></div></div>
+  </div>
+</section>
+
+<section class="reveal" style="padding:1rem 1.5rem 2rem;position:relative;z-index:2;max-width:800px;margin:auto">
+  <h2 style="font-size:18px;font-weight:500">Education</h2>
+  <div style="border-left:2px solid #7f77dd66;padding-left:16px;display:flex;flex-direction:column;gap:16px">
+    <div><div style="font-size:13px;color:#ED93B1">B.Tech AIDS</div><div style="font-size:12px;color:#aaa">Akhilesh Das Gupta Institute of Technology</div></div>
+    <div><div style="font-size:13px;color:#AFA9EC">JEE</div><div style="font-size:12px;color:#aaa">Engineering entrance exam</div></div>
+    <div><div style="font-size:13px;color:#85B7EB">Class 12 (PCM)</div><div style="font-size:12px;color:#aaa">Mamta Modern School</div></div>
+    <div><div style="font-size:13px;color:#9FE1CB">Class 10</div><div style="font-size:12px;color:#aaa">Mamta Modern School</div></div>
+  </div>
+</section>
+
+<section class="reveal" style="padding:1rem 1.5rem 2rem;position:relative;z-index:2;max-width:800px;margin:auto">
+  <h2 style="font-size:18px;font-weight:500">Experience</h2>
+  <div style="background:#ffffff0d;border:0.5px solid #ffffff22;border-radius:12px;padding:1rem">
+    <p style="font-size:13px;margin:0 0 4px;color:#F0997B">Government exam preparation</p>
+    <p style="font-size:12px;color:#aaa;margin:0">Sustained, disciplined preparation across 10 government exam attempts, building deep subject knowledge and exam strategy.</p>
+  </div>
+</section>
+
+<section class="reveal" style="padding:1rem 1.5rem 2rem;position:relative;z-index:2;max-width:800px;margin:auto">
+  <h2 style="font-size:18px;font-weight:500">Projects &amp; hackathons</h2>
+  <div id="tiltCard" style="background:#ffffff0d;border:0.5px solid #ffffff22;border-radius:12px;padding:1rem;transition:transform .1s">
+    <p style="font-size:13px;margin:0 0 4px;color:#9FE1CB">AI &amp; data science builds</p>
+    <p style="font-size:12px;color:#aaa;margin:0">Hands-on ML and software projects developed during hackathons and coursework, applying Python and C++ skills.</p>
+  </div>
+</section>
+
+<section class="reveal" style="padding:1rem 1.5rem 2rem;position:relative;z-index:2;max-width:800px;margin:auto">
+  <h2 style="font-size:18px;font-weight:500">Contact</h2>
+  <form id="cform" style="display:flex;flex-direction:column;gap:8px">
+    <input id="cname" placeholder="Name" style="background:#ffffff0d;border:0.5px solid #ffffff33;border-radius:8px;padding:8px;color:#fff;font-size:13px">
+    <input id="cemail" placeholder="Email" style="background:#ffffff0d;border:0.5px solid #ffffff33;border-radius:8px;padding:8px;color:#fff;font-size:13px">
+    <textarea id="cmsg" placeholder="Message" style="background:#ffffff0d;border:0.5px solid #ffffff33;border-radius:8px;padding:8px;color:#fff;font-size:13px;min-height:60px"></textarea>
+    <div id="cerr" style="font-size:12px;color:#F09595;min-height:14px"></div>
+    <button type="submit" style="padding:8px;border-radius:8px;border:0.5px solid #7f77dd;background:#3c3489;color:#fff;font-size:13px;cursor:pointer">Send message</button>
+  </form>
+</section>
+
+<footer style="padding:1.5rem;text-align:center;font-size:12px;color:#888;border-top:0.5px solid #ffffff22;position:relative;z-index:2">© Aksh Phogat</footer>
+
+<button id="toTop" aria-label="Back to top" style="position:fixed;bottom:16px;right:16px;width:40px;height:40px;border-radius:50%;background:#3c3489;border:0.5px solid #7f77dd;color:#fff;display:none;align-items:center;justify-content:center;z-index:10;cursor:pointer"><i class="ti ti-arrow-up"></i></button>
+<button id="themeBtn" aria-label="Toggle theme" style="position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;background:#ffffff1a;border:0.5px solid #ffffff33;color:#fff;z-index:10;cursor:pointer"><i class="ti ti-moon"></i></button>
+
+<script>
+(function(){
+  var root=document.getElementById('app');
+  setTimeout(function(){var l=root.querySelector('#loader');l.style.opacity='0';setTimeout(function(){l.style.display='none';},600);},800);
+
+  var words=['AI & Data Science student','Python developer','Government exam aspirant','Problem solver'];
+  var wi=0,ci=0,typedEl=root.querySelector('#typed'),deleting=false;
+  function tick(){
+    var w=words[wi];
+    if(!deleting){ci++;typedEl.textContent=w.slice(0,ci);if(ci===w.length){deleting=true;setTimeout(tick,1200);return;}}
+    else{ci--;typedEl.textContent=w.slice(0,ci);if(ci===0){deleting=false;wi=(wi+1)%words.length;}}
+    setTimeout(tick,deleting?40:70);
+  }
+  tick();
+
+  root.addEventListener('mousemove',function(e){
+    root.querySelector('#glow').style.transform='translate('+(e.pageX-130)+'px,'+(e.pageY-130)+'px)';
+  });
+
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting)en.target.classList.add('show');});
+  },{threshold:0.2});
+  root.querySelectorAll('.reveal').forEach(function(r){io.observe(r);});
+
+  window.addEventListener('scroll',function(){
+    var h=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+    var pct=h>0?(window.scrollY/h)*100:0;
+    root.querySelector('#progress').style.width=Math.min(100,Math.round(pct))+'%';
+    root.querySelector('#toTop').style.display=window.scrollY>300?'flex':'none';
+  });
+  root.querySelector('#toTop').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+  var dark=true;
+  root.querySelector('#themeBtn').addEventListener('click',function(){
+    dark=!dark;
+    root.style.background=dark?'#0a0e1a':'#f3f1ff';
+    root.style.color=dark?'#e8eaf6':'#1a1033';
+    this.innerHTML=dark?'<i class="ti ti-moon"></i>':'<i class="ti ti-sun"></i>';
+  });
+
+  function animateCount(el,target){
+    var cur=0,step=Math.max(1,Math.round(target/40));
+    var iv=setInterval(function(){cur+=step;if(cur>=target){cur=target;clearInterval(iv);}el.textContent=cur;},30);
+  }
+  animateCount(root.querySelector('#cnt1'),10);
+  animateCount(root.querySelector('#cnt2'),6);
+
+  var rb=root.querySelector('#resumeBtn'),rl=root.querySelector('#resumeLabel');
+  rb.addEventListener('click',function(){
+    rl.textContent='Downloading...';
+    rb.style.boxShadow='0 0 26px #d4537eaa';
+    setTimeout(function(){rl.textContent='Downloaded';setTimeout(function(){rl.textContent='Download resume';rb.style.boxShadow='0 0 14px #7f77dd66';},1500);},900);
+  });
+
+  var tilt=root.querySelector('#tiltCard');
+  tilt.addEventListener('mousemove',function(e){
+    var r=tilt.getBoundingClientRect();
+    var x=(e.clientX-r.left)/r.width-0.5,y=(e.clientY-r.top)/r.height-0.5;
+    tilt.style.transform='perspective(500px) rotateX('+(-y*8)+'deg) rotateY('+(x*8)+'deg)';
+  });
+  tilt.addEventListener('mouseleave',function(){tilt.style.transform='none';});
+
+  root.querySelector('#cform').addEventListener('submit',function(e){
+    e.preventDefault();
+    var err=root.querySelector('#cerr');
+    if(!root.querySelector('#cname').value.trim()||!root.querySelector('#cemail').value.trim()||!root.querySelector('#cmsg').value.trim()){
+      err.style.color='#F09595';err.textContent='Please fill in all fields.';return;
+    }
+    err.style.color='#9FE1CB';err.textContent='Message sent. Thank you!';
+  });
+})();
+</script>
+</div>
+</body>
+</html>
