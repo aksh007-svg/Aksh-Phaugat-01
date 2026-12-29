@@ -203,7 +203,24 @@ body{margin:0;background:#0a0e1a}
     if(!root.querySelector('#cname').value.trim()||!root.querySelector('#cemail').value.trim()||!root.querySelector('#cmsg').value.trim()){
       err.style.color='#F09595';err.textContent='Please fill in all fields.';return;
     }
-    err.style.color='#9FE1CB';err.textContent='Message sent. Thank you!';
+        err.style.color='#c9c9e8';err.textContent='Sending...';
+    var f=this;
+    fetch('https://api.web3forms.com/submit',{
+      method:'POST',
+      headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({
+        access_key:'c769980d-8705-48b8-bdd4-913dac4d30fb',
+        name:root.querySelector('#cname').value,
+        email:root.querySelector('#cemail').value,
+        message:root.querySelector('#cmsg').value
+      })
+    }).then(function(r){return r.json();}).then(function(d){
+      if(!d.success)throw 1;
+      err.style.color='#9FE1CB';err.textContent='Message sent. Thank you!';
+      f.reset();
+    }).catch(function(){
+      err.style.color='#F09595';err.textContent='Message nahi gaya, dobara try karo.';
+    });
   });
 })();
 </script>
