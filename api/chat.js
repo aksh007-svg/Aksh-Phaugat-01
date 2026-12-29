@@ -9,6 +9,14 @@ export default async function handler(req, res) {
   }
 
   try {
+    const site = await fetch("https://aksh-phaugat-01.vercel.app/");
+const html = await site.text();
+const info = html
+  .replace(/<script[\s\S]*?<\/script>/g, "")
+  .replace(/<style[\s\S]*?<\/style>/g, "")
+  .replace(/<[^>]+>/g, " ")
+  .replace(/\s+/g, " ")
+  .slice(0, 6000);
     const response = await fetch(
       "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
       {
@@ -18,6 +26,7 @@ export default async function handler(req, res) {
           "x-goog-api-key": process.env.GEMINI_API_KEY,
         },
         body: JSON.stringify({
+          systemInstruction: { parts: [{ text: "तुम Aksh के पोर्टफोलियो के असिस्टेंट हो। सिर्फ इस जानकारी के आधार पर Aksh के बारे में जवाब दो: " + info }] },
           contents: [{ parts: [{ text: message }] }],
         }),
       }
