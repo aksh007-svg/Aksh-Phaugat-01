@@ -99,7 +99,37 @@ body{margin:0;background:#0a0e1a}
   </form>
 </section>
 
-<footer style="padding:1.5rem;text-align:center;font-size:12px;color:#888;border-top:0.5px solid #ffffff22;position:relative;z-index:2">© Aksh Phogat</footer>
+<style>
+.more{max-width:800px;margin:auto;padding:1rem 1.5rem 2rem;position:relative;z-index:2}
+.more h2{font-size:18px;font-weight:500}
+.hobbies{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.hobby{background:#7f77dd22;border:1px solid #7f77dd55;border-radius:12px;padding:1rem;text-align:center;font-size:13px;transition:transform .3s}
+.hobby:active,.hobby:hover{transform:scale(1.07)}
+.hobby span{display:block;font-size:30px;animation:float 2.5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.more details{background:#7f77dd18;border-radius:12px;padding:12px;margin-bottom:10px;font-size:13px}
+.more summary{cursor:pointer;font-weight:600}
+.more details[open] p{animation:fade .5s}
+@keyframes fade{from{opacity:0;transform:translateY(-8px)}}
+</style>
+
+<section class="reveal more">
+  <h2>Hobbies</h2>
+  <div class="hobbies">
+    <div class="hobby"><span>🎮</span>Gaming</div>
+    <div class="hobby"><span>🎵</span>Music</div>
+    <div class="hobby"><span>🏏</span>Cricket</div>
+    <div class="hobby"><span>📚</span>Reading</div>
+  </div>
+</section>
+
+<section class="reveal more">
+  <h2>More about me</h2>
+  <details><summary>My goal</summary><p>यहाँ अपना लक्ष्य लिखो।</p></details>
+  <details><summary>What I'm learning</summary><p>Python, C++, AI और Data Science.</p></details>
+  <details><summary>Fun fact</summary><p>यहाँ कोई मज़ेदार बात लिखो।</p></details>
+</section>
+  <footer style="padding:1.5rem;text-align:center;font-size:12px;color:#888;border-top:0.5px solid #ffffff22;position:relative;z-index:2">© Aksh Phogat</footer>
 
 <button id="toTop" aria-label="Back to top" style="position:fixed;bottom:16px;right:16px;width:40px;height:40px;border-radius:50%;background:#3c3489;border:0.5px solid #7f77dd;color:#fff;display:none;align-items:center;justify-content:center;z-index:10;cursor:pointer"><i class="ti ti-arrow-up"></i></button>
 <button id="themeBtn" aria-label="Toggle theme" style="position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;background:#ffffff1a;border:0.5px solid #ffffff33;color:#fff;z-index:10;cursor:pointer"><i class="ti ti-moon"></i></button>
