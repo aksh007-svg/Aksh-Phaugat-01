@@ -12,6 +12,14 @@ body{margin:0;background:#0a0e1a}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
 .reveal.show{opacity:1;transform:translateY(0)}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:1rem}
+.skill-card{background:#ffffff0d;border:0.5px solid #ffffff22;border-radius:14px;padding:16px 8px;text-align:center;transition:transform .3s,box-shadow .3s,border-color .3s;cursor:default}
+.skill-card:hover{transform:translateY(-6px) scale(1.05);border-color:#7f77dd;box-shadow:0 0 18px #7f77dd66}
+.skill-card i{font-size:34px;display:inline-block;animation:skillFloat 3s ease-in-out infinite}
+.skill-card:hover i{animation:spin 1.2s linear infinite}
+.skill-card div{font-size:12px;margin-top:8px;color:#c9c9e8}
+@keyframes skillFloat{50%{transform:translateY(-5px)}}
+@media(max-width:420px){.skills-grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -50,15 +58,16 @@ body{margin:0;background:#0a0e1a}
 
 <section class="reveal" style="padding:1rem 1.5rem 2rem;position:relative;z-index:2;max-width:800px;margin:auto">
   <h2 style="font-size:18px;font-weight:500">Skills</h2>
-  <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
-    <i class="ti ti-brand-python" style="font-size:20px;color:#AFA9EC;animation:spin 6s linear infinite;display:inline-block"></i>
-    <div style="flex:1"><div style="display:flex;justify-content:space-between;font-size:12px"><span>Python</span><span>80%</span></div>
-    <div style="height:6px;background:#ffffff1a;border-radius:4px"><div style="width:80%;height:100%;background:linear-gradient(90deg,#7f77dd,#d4537e);border-radius:4px"></div></div></div>
-  </div>
-  <div style="display:flex;align-items:center;gap:10px">
-    <i class="ti ti-binary" style="font-size:20px;color:#85B7EB;animation:spin 6s linear infinite reverse;display:inline-block"></i>
-    <div style="flex:1"><div style="display:flex;justify-content:space-between;font-size:12px"><span>C++</span><span>50%</span></div>
-    <div style="height:6px;background:#ffffff1a;border-radius:4px"><div style="width:50%;height:100%;background:linear-gradient(90deg,#378ade,#5dcaa5);border-radius:4px"></div></div></div>
+  <div class="skills-grid">
+    <div class="skill-card"><i class="ti ti-brand-python" style="color:#4B8BBE"></i><div>Python</div></div>
+    <div class="skill-card"><i class="ti ti-code" style="color:#00599C"></i><div>C++</div></div>
+    <div class="skill-card"><i class="ti ti-brand-javascript" style="color:#F7DF1E"></i><div>JavaScript</div></div>
+    <div class="skill-card"><i class="ti ti-coffee" style="color:#F89820"></i><div>Java</div></div>
+    <div class="skill-card"><i class="ti ti-database" style="color:#5dcaa5"></i><div>SQL</div></div>
+    <div class="skill-card"><i class="ti ti-brand-html5" style="color:#E34F26"></i><div>HTML</div></div>
+    <div class="skill-card"><i class="ti ti-brand-css3" style="color:#1572B6"></i><div>CSS</div></div>
+    <div class="skill-card"><i class="ti ti-brand-git" style="color:#F05032"></i><div>Git</div></div>
+    <div class="skill-card"><i class="ti ti-brain" style="color:#ED93B1"></i><div>Machine Learning</div></div>
   </div>
 </section>
 
@@ -129,7 +138,8 @@ body{margin:0;background:#0a0e1a}
   <details><summary>What I'm learning</summary><p>Python, C++, AI और Data Science.</p></details>
   <details><summary>Fun fact</summary><p>I have attempted 10 government exams, and every attempt taught me something new about discipline and never giving up.</p></details>
 </section>
-  <style>
+
+<style>
 #cform{background:linear-gradient(135deg,#7f77dd1f,#d4537e14);border:1px solid #7f77dd55;border-radius:16px;padding:18px;box-shadow:0 0 24px #7f77dd33;backdrop-filter:blur(6px)}
 #cform input,#cform textarea{transition:border-color .3s,box-shadow .3s,transform .3s;outline:none}
 #cform input:focus,#cform textarea:focus{border-color:#d4537e!important;box-shadow:0 0 14px #d4537e88;transform:translateY(-2px)}
@@ -137,8 +147,8 @@ body{margin:0;background:#0a0e1a}
 #cform button[type=submit]:active{transform:scale(.95)}
 #cform button[type=submit]:hover{box-shadow:0 0 28px #d4537eaa}
 #cform::before{content:"Let's talk ✉️";display:block;font-size:15px;font-weight:600;margin-bottom:4px;color:#ED93B1}
-  </style>
-  <footer style="padding:1.5rem;text-align:center;font-size:12px;color:#888;border-top:0.5px solid #ffffff22;position:relative;z-index:2">© Aksh Phogat</footer>
+</style>
+<footer style="padding:1.5rem;text-align:center;font-size:12px;color:#888;border-top:0.5px solid #ffffff22;position:relative;z-index:2">© Aksh Phogat</footer>
 
 <button id="toTop" aria-label="Back to top" style="position:fixed;bottom:16px;right:16px;width:40px;height:40px;border-radius:50%;background:#3c3489;border:0.5px solid #7f77dd;color:#fff;display:none;align-items:center;justify-content:center;z-index:10;cursor:pointer"><i class="ti ti-arrow-up"></i></button>
 <button id="themeBtn" aria-label="Toggle theme" style="position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;background:#ffffff1a;border:0.5px solid #ffffff33;color:#fff;z-index:10;cursor:pointer"><i class="ti ti-moon"></i></button>
@@ -212,7 +222,7 @@ body{margin:0;background:#0a0e1a}
     if(!root.querySelector('#cname').value.trim()||!root.querySelector('#cemail').value.trim()||!root.querySelector('#cmsg').value.trim()){
       err.style.color='#F09595';err.textContent='Please fill in all fields.';return;
     }
-        err.style.color='#c9c9e8';err.textContent='Sending...';
+    err.style.color='#c9c9e8';err.textContent='Sending...';
     var f=this;
     fetch('https://api.web3forms.com/submit',{
       method:'POST',
