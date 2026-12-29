@@ -21,6 +21,23 @@ body{margin:0;background:#0a0e1a}
 @keyframes skillFloat{50%{transform:translateY(-5px)}}
 @media(max-width:420px){.skills-grid{grid-template-columns:repeat(2,1fr)}}
 </style>
+  <style>
+body.light{background:#f3f1ff}
+#app.light section:first-of-type{background:linear-gradient(135deg,#e6ddff,#f3f1ff 60%)!important}
+#app.light h1{background-image:linear-gradient(90deg,#4a3fb0,#a8285a,#1c5fa8)!important}
+#app.light p,#app.light .skill-card div{color:#2f2a4a!important}
+#app.light [style*="color:#aaa"]{color:#4f4a66!important}
+#app.light [style*="color:#ED93B1"]{color:#a8285a!important}
+#app.light [style*="color:#85B7EB"]{color:#1c5fa8!important}
+#app.light [style*="color:#AFA9EC"]{color:#4a3fb0!important}
+#app.light [style*="color:#9FE1CB"]{color:#0f6e52!important}
+#app.light [style*="color:#F0997B"]{color:#a8431c!important}
+#app.light .skill-card,#app.light #tiltCard{background:#fff!important;border-color:#cfc8f0!important}
+#app.light #cform input,#app.light #cform textarea{background:#fff!important;color:#1a1033!important;border-color:#b9b0e8!important}
+#app.light #cform::before{color:#a8285a}
+#app.light footer{color:#4f4a66!important}
+#app.light #themeBtn{background:#fff!important;color:#1a1033!important;border-color:#b9b0e8!important}
+  </style>
 </head>
 <body>
 <div id="app" style="font-family:'Segoe UI',sans-serif;background:#0a0e1a;color:#e8eaf6;min-height:100vh;position:relative;overflow:hidden">
@@ -188,6 +205,8 @@ body{margin:0;background:#0a0e1a}
   var dark=true;
   root.querySelector('#themeBtn').addEventListener('click',function(){
     dark=!dark;
+    root.classList.toggle('light',!dark);
+document.body.classList.toggle('light',!dark);
     root.style.background=dark?'#0a0e1a':'#f3f1ff';
     root.style.color=dark?'#e8eaf6':'#1a1033';
     this.innerHTML=dark?'<i class="ti ti-moon"></i>':'<i class="ti ti-sun"></i>';
