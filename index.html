@@ -288,3 +288,43 @@ body.light{background:#f3f1ff}
   const msgs=document.getElementById("chat-msgs");
   const form=document.getElementById("chat-form");
   const input=document.getElementById("chat-input");
+    btn.onclick=()=>{box.style.display=box.style.display==="flex"?"none":"flex"};
+
+  function add(text,cls){
+    const d=document.createElement("div");
+    d.className="msg "+cls;
+    d.textContent=text;
+    msgs.appendChild(d);
+    msgs.scrollTop=msgs.scrollHeight;
+    return d;
+  }
+
+  const hist=JSON.parse(localStorage.getItem("chatHistEn")||"[]");
+  hist.forEach(m=>add(m.text,m.role));
+
+  form.onsubmit=async(e)=>{
+    e.preventDefault();
+    const text=input.value.trim();
+    if(!text) return;
+    add(text,"user");
+    input.value="";
+    const wait=add("Thinking...","bot");
+    try{
+      const r=await fetch("/api/chat",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({message:text,history:hist})
+      });
+      const data=await r.json();
+      wait.textContent=data.reply||"Something went wrong.";
+      if(data.reply){
+        hist.push({role:"user",text:text},{role:"bot",text:data.reply});
+        localStorage.setItem("chatHistEn",JSON.stringify(hist.slice(-20)));
+      }
+    }catch(err){
+      wait.textContent="Network error, please try again.";
+    }
+  };
+</script>
+</body>
+</html>
