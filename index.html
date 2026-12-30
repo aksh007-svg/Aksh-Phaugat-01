@@ -304,7 +304,9 @@ document.body.classList.toggle('light',!dark);
     return d;
   }
 
-  form.onsubmit=async(e)=>{
+  const hist=JSON.parse(localStorage.getItem("chatHist")||"[]");
+hist.forEach(m=>add(m.text,m.role));
+form.onsubmit=async(e)=>{
     e.preventDefault();
     const text=input.value.trim();
     if(!text) return;
@@ -315,10 +317,14 @@ document.body.classList.toggle('light',!dark);
       const r=await fetch("/api/chat",{
         method:"POST",
         headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({message:text})
+        body:JSON.stringify({message:text,history:hist})
       });
       const data=await r.json();
       wait.textContent=data.reply||"Kuch gadbad ho gayi.";
+      if(data.reply){
+        hist.push({role:"user",text:text},{role:"bot",text:data.reply});
+        localStorage.setItem("chatHist",JSON.stringify(hist.slice(-20)));
+      }
     }catch(err){
       wait.textContent="Network error, dobara try karo.";
     }
