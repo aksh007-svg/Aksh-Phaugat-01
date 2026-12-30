@@ -27,7 +27,13 @@ const info = html
         },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: "तुम Aksh के पोर्टफोलियो के असिस्टेंट हो। सिर्फ इस जानकारी के आधार पर Aksh के बारे में जवाब दो: " + info }] },
-          contents: [{ parts: [{ text: message }] }],
+          contents: [
+  ...(req.body.history || []).slice(-10).map(m => ({
+    role: m.role === "user" ? "user" : "model",
+    parts: [{ text: m.text }]
+  })),
+  { role: "user", parts: [{ text: message }] }
+],
         }),
       }
     );
