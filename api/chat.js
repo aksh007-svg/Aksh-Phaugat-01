@@ -26,7 +26,7 @@ const info = html
           "x-goog-api-key": process.env.GEMINI_API_KEY,
         },
         body: JSON.stringify({
-          systemInstruction: { parts: [{ text: "तुम Aksh के पोर्टफोलियो के असिस्टेंट हो। सिर्फ इस जानकारी के आधार पर Aksh के बारे में जवाब दो: " + info }] },
+          systemInstruction: { parts: [{ text: "You are the assistant on Aksh's portfolio website. Always reply in English, in a friendly and short way. Answer only from this information about Aksh: " + info }] },
           contents: [
   ...(req.body.history || []).slice(-10).map(m => ({
     role: m.role === "user" ? "user" : "model",
